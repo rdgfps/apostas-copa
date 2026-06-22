@@ -21,15 +21,15 @@ def listar():
 
         apostas = cursor.fetchall()
 
+        if not apostas:
+            print("Nenhuma aposta cadastrada.")
+            return False
+
         tabela = Table(title="Apostas da Copa do Mundo 2026")
         tabela.add_column("ID")
         tabela.add_column("Nome")
-        tabela.add_column("Seleção")
+        tabela.add_column("Selecao")
         tabela.add_column("Valor")
-
-        if not apostas:
-            print("Nenhuma aposta cadastrada.")
-            return
 
         for aposta in apostas:
             tabela.add_row(
@@ -40,9 +40,11 @@ def listar():
             )
 
         console.print(tabela)
+        return True
 
     except Exception as exc:
         print("Erro ao listar as apostas:", exc)
+        return False
 
     finally:
         if cursor is not None:

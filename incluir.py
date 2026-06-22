@@ -4,14 +4,14 @@ from conexao import conectar
 def incluir():
     try:
         nome = input("Nome do apostador: ").strip()
-        selecao = input("Seleção: ").strip()
-        valor = float(input("Valor da aposta: R$ "))
+        selecao = input("Selecao: ").strip()
+        valor = float(input("Valor da aposta: R$ ").replace(",", "."))
     except ValueError:
-        print("Valor inválido. Informe um número para o valor da aposta.")
+        print("Valor invalido.")
         return
 
     if valor < 10:
-        print("O valor mínimo da aposta é R$ 10,00.")
+        print("A aposta minima e R$ 10,00.")
         return
 
     conexao = None
@@ -29,7 +29,7 @@ def incluir():
         cursor.execute(sql, (nome, selecao, valor))
         conexao.commit()
 
-        print("Aposta cadastrada com sucesso!")
+        print("Aposta cadastrada.")
 
     except Exception as exc:
         print("Erro ao incluir a aposta:", exc)

@@ -10,7 +10,8 @@ def menu():
     criar_tabela()
 
     while True:
-        print("\n=== APOSTAS COPA DO MUNDO 2026 ===")
+        print("\nApostas da Copa 2026")
+        print("-" * 22)
         print("1 - Incluir aposta")
         print("2 - Listar apostas")
         print("3 - Alterar aposta")
@@ -18,29 +19,23 @@ def menu():
         print("5 - Simular resultado")
         print("0 - Sair")
 
-        opcao = input("Escolha uma opção: ")
+        opcao = input("Escolha uma opcao: ")
 
         if opcao == "1":
             incluir()
-
         elif opcao == "2":
             listar()
-
         elif opcao == "3":
             alterar()
-
         elif opcao == "4":
             excluir()
-
         elif opcao == "5":
             simular()
-
         elif opcao == "0":
-            print("Encerrando o sistema...")
+            print("Sistema encerrado.")
             break
-
         else:
-            print("Opção inválida.")
+            print("Opcao invalida.")
 
 
 if __name__ == "__main__":

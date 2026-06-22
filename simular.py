@@ -6,7 +6,7 @@ console = Console()
 
 
 def simular():
-    selecao_campea = input("Seleção campeã: ").strip()
+    selecao_campea = input("Selecao campea: ").strip()
 
     conexao = None
     cursor = None
@@ -31,24 +31,23 @@ def simular():
             return
 
         cursor.execute("SELECT SUM(valor) FROM apostas")
-        premio_total = cursor.fetchone()[0] or 0.0
-        premio_total = float(premio_total)
-
+        premio_total = float(cursor.fetchone()[0] or 0)
         total_vencedores = sum(float(vencedor[1]) for vencedor in vencedores)
 
         print(f"Total arrecadado: R$ {premio_total:.2f}")
         print(f"Total apostado pelos vencedores: R$ {total_vencedores:.2f}")
 
-        tabela = Table(title="Resultado da Simulação")
+        tabela = Table(title="Resultado da simulacao")
         tabela.add_column("Nome")
-        tabela.add_column("Valor Apostado")
-        tabela.add_column("Prêmio")
+        tabela.add_column("Valor apostado")
+        tabela.add_column("Premio")
 
         for nome, valor in vencedores:
-            premio = (float(valor) / total_vencedores) * premio_total
+            valor = float(valor)
+            premio = (valor / total_vencedores) * premio_total
             tabela.add_row(
                 nome,
-                f"R$ {float(valor):.2f}",
+                f"R$ {valor:.2f}",
                 f"R$ {premio:.2f}"
             )
 

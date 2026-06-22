@@ -1,5 +1,6 @@
 import psycopg2
 
+
 def conectar():
     return psycopg2.connect(
         host="ep-tiny-violet-aiyglas0-pooler.c-4.us-east-1.aws.neon.tech",

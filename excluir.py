@@ -1,11 +1,15 @@
 from conexao import conectar
+from listar import listar
 
 
 def excluir():
+    if not listar():
+        return
+
     try:
         id_aposta = int(input("ID da aposta: "))
     except ValueError:
-        print("ID inválido.")
+        print("ID invalido.")
         return
 
     conexao = None
@@ -23,9 +27,9 @@ def excluir():
         conexao.commit()
 
         if cursor.rowcount > 0:
-            print("Aposta removida com sucesso!")
+            print("Aposta removida.")
         else:
-            print("Aposta não encontrada.")
+            print("Esse ID nao existe.")
 
     except Exception as exc:
         print("Erro ao excluir a aposta:", exc)
